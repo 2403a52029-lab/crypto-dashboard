@@ -1,0 +1,54 @@
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --accent:#00b894;
+  --muted:#9aa4b2;
+  --glass: rgba(255,255,255,0.03);
+  --glass-2: rgba(255,255,255,0.02);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter, system-ui, sans-serif}
+body{background:linear-gradient(180deg,#071126 0%, #0f1724 100%);color:#e6eef7;min-height:100vh}
+header{padding:20px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.03)}
+header h1{font-size:1.3rem;margin-bottom:6px}
+header p.sub{font-size:0.85rem;color:var(--muted)}
+
+.container{display:flex;gap:18px;padding:20px;max-width:1200px;margin:18px auto}
+.sidebar{width:280px;background:var(--card);border-radius:12px;padding:14px;box-shadow:0 6px 20px rgba(2,6,23,0.6)}
+.controls{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.controls label{font-size:0.85rem;color:var(--muted)}
+.controls select{padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:var(--glass);color:#e6eef7}
+
+.top-coins h3{margin:8px 0 6px;color:#cfe7ff}
+.coins-list{list-style:none;max-height:360px;overflow:auto;padding-right:6px}
+.coins-list li{padding:8px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.coins-list li:hover{background:rgba(255,255,255,0.02)}
+.coins-list .coin-name{font-size:0.95rem}
+.coins-list .coin-price{font-size:0.9rem;color:var(--muted)}
+
+.meta{margin-top:12px;font-size:0.85rem;color:var(--muted)}
+.status.ok{color:#7ef5a1}
+.status.err{color:#ff9b9b}
+
+.main-panel{flex:1;display:flex;flex-direction:column;gap:16px}
+.overview{display:flex;gap:12px}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.015));padding:14px;border-radius:12px;box-shadow:0 8px 40px rgba(2,6,23,0.6);flex:1}
+.card.small{width:360px}
+.card h2{font-size:1.1rem}
+.price{font-size:1.6rem;margin-top:6px;color:var(--accent)}
+.change{font-size:0.95rem;margin-top:6px}
+.muted{color:var(--muted);font-size:0.9rem;margin-top:8px}
+
+.charts{display:grid;grid-template-columns:1fr;gap:12px}
+.chart-card{padding:12px}
+
+table{width:100%;border-collapse:collapse;font-size:0.9rem}
+table thead th{font-size:0.8rem;text-align:left;color:var(--muted);padding-bottom:8px}
+table td{padding:6px 0;border-top:1px dashed rgba(255,255,255,0.03);color:#dce8f8}
+
+footer{max-width:1200px;margin:10px auto;text-align:center;color:var(--muted);font-size:0.8rem}
+@media (max-width:900px){
+  .container{flex-direction:column;padding:12px}
+  .overview{flex-direction:column}
+  .card.small{width:100%}
+}

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Live Crypto Dashboard</title>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Optional: simple icon -->
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>🚀 Live Crypto Dashboard</h1>
+    <p class="sub">Live prices + auto-updating charts (CoinGecko)</p>
+  </header>
+
+  <main class="container">
+    <aside class="sidebar">
+      <div class="controls">
+        <label for="fiat">Fiat</label>
+        <select id="fiat">
+          <option value="usd" selected>USD</option>
+          <option value="inr">INR</option>
+          <option value="eur">EUR</option>
+        </select>
+
+        <label for="refreshInterval">Refresh (s)</label>
+        <select id="refreshInterval">
+          <option value="10">10s</option>
+          <option value="15" selected>15s</option>
+          <option value="30">30s</option>
+          <option value="60">60s</option>
+        </select>
+      </div>
+
+      <div class="top-coins">
+        <h3>Top Coins</h3>
+        <ul id="coinsList" class="coins-list"></ul>
+      </div>
+
+      <div class="meta">
+        <p id="lastUpdated">Last updated: —</p>
+        <p id="status" class="status ok">Status: ready</p>
+      </div>
+    </aside>
+
+    <section class="main-panel">
+      <section class="overview">
+        <div class="card" id="card-metric">
+          <h2 id="coinName">—</h2>
+          <p id="coinPrice" class="price">—</p>
+          <p id="priceChange" class="change">—</p>
+          <p id="marketCap" class="muted">—</p>
+        </div>
+
+        <div class="card small">
+          <h4>Top Market Cap (table)</h4>
+          <table id="marketTable">
+            <thead><tr><th>#</th><th>Name</th><th>Price</th><th>24h%</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="charts">
+        <div class="card chart-card">
+          <canvas id="mainChart" height="160"></canvas>
+        </div>
+
+        <div class="card chart-card">
+          <canvas id="sparkChart" height="80"></canvas>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <small>Data source: CoinGecko (public API) · Auto-refreshing dashboard</small>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
